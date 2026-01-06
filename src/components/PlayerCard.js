@@ -1,12 +1,12 @@
-import { useState } from "react";
+import {useState} from "react";
 
-export default function PlayerCard({ player, onUpdate }) {
+export default function PlayerCard({player, onUpdate}) {
     const [isEditing, setIsEditing] = useState(false);
     const [form, setForm] = useState(player);
     const [backup, setBackup] = useState(null); // store original values
 
     const handleChange = (e) => {
-        setForm({ ...form, [e.target.name]: e.target.value });
+        setForm({...form, [e.target.name]: e.target.value});
     };
 
     const startEditing = () => {
@@ -52,7 +52,6 @@ export default function PlayerCard({ player, onUpdate }) {
                             e.target.style.height = e.target.scrollHeight + "px";
                         }}
                     />
-
 
                     <div className="btn-row">
                         <button onClick={saveChanges} className="btn-save">Save</button>

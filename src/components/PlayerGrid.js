@@ -1,4 +1,4 @@
-import { useState } from "react";
+import {useState} from "react";
 import PlayerCard from "./PlayerCard";
 
 export default function PlayerGrid() {
@@ -30,7 +30,7 @@ export default function PlayerGrid() {
     return (
         <div className="player-grid">
             {players.map((p) => (
-                <PlayerCard key={p.id} player={p} onUpdate={updatePlayer} />
+                <PlayerCard key={p.id} player={p} onUpdate={updatePlayer}/>
             ))}
         </div>
     );
