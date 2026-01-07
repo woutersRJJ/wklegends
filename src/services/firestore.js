@@ -17,3 +17,20 @@ if (firestoreDatabase)
     console.log(`connection to database is ok`);
 else
     console.log(`ERROR: no connection to database`);
+
+export async function getCollection(collection) {
+    if (!firestoreDatabase) return [];
+    const result = await firestoreDatabase.collection(collection).orderBy("name", "asc").get();
+    if (result.empty) return [];
+
+    // De id (AUTO-ID) zit niet in doc.data maar in doc.id apart dus
+    // Deze heb je nodig voor CRUDS UPDATE en DELETE, niet ADD
+    return result.docs.map(doc => ({...doc.data(), id: doc.id}));
+}
+
+export async function update(player){
+    if (!firestoreDatabase) return;
+    const doc=firestoreDatabase.collection('legends').doc(player.id);
+    await doc.update(player)
+}
+

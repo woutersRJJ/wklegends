@@ -47,10 +47,6 @@ export default function PlayerCard({player, onUpdate}) {
                         onChange={handleChange}
                         className="textarea"
                         rows={6}                 // shows more lines immediately
-                        onInput={(e) => {
-                            e.target.style.height = "auto";
-                            e.target.style.height = e.target.scrollHeight + "px";
-                        }}
                     />
 
                     <div className="btn-row">
@@ -62,7 +58,7 @@ export default function PlayerCard({player, onUpdate}) {
                 <>
                     <h2 className="player-name">{form.name}</h2>
                     <p className="player-country">{form.country}</p>
-                    <p className="player-bio">{form.bio}</p>
+                    <p className="player-bio">{form.bio ?  form.bio : 'Nog geen bio'}</p>
 
                     <button onClick={startEditing} className="btn-edit">Edit</button>
                 </>
